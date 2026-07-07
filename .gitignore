@@ -1,0 +1,11 @@
+.DS_Store
+~$*
+*.mp4
+*.zip
+*.pyc
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+voltex_code/.streamlit/secrets.toml

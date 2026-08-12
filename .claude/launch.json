@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "voltex-dashboard",
+      "runtimeExecutable": "voltex_code/.venv/bin/python",
+      "runtimeArgs": [
+        "voltex_code/run_dashboard.py",
+        "--server.port",
+        "8501",
+        "--server.headless",
+        "true"
+      ],
+      "port": 8501
+    }
+  ]
+}

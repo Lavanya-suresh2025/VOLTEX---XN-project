@@ -101,6 +101,12 @@ def replay_shap_values(date: str) -> list[tuple[str, float]]:
     render the existing chart faithfully; it does not affect inference.
     """
     try:
+        from src.dashboard.data import replay_display_cache
+
+        # A replay-only host ships the frozen drivers instead of the model.
+        cached = replay_display_cache().get(date, {}).get("shap_top3")
+        if cached:
+            return [(str(name), float(value)) for name, value in cached]
         feature_path = ROOT / "data/processed/ticker_features.csv"
         frame = pd.read_csv(feature_path)
         same_day = frame.loc[frame["date"].astype(str).eq(date)]

@@ -1,0 +1,11 @@
+# Streamlit Community Cloud dependencies for the hosted, replay-only dashboard.
+# The full research/training environment is voltex_code/requirements.txt.
+#
+# The hosted build renders saved validation artifacts, so it deliberately omits
+# xgboost, shap, prophet, pmdarima, chromadb, and sentence-transformers (whose
+# torch dependency alone exceeds the Community Cloud resource limit).
+streamlit==1.30.0
+pandas>=2.1,<3
+numpy>=1.26,<2
+# Imported by src/models/anomaly.py, which the dashboard loads at startup.
+scikit-learn>=1.4,<1.6

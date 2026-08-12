@@ -4,6 +4,41 @@ VOLTEX is an advisory-only reliability agent for trading-platform SREs. It
 separates market-data modelling from the LLM alert layer: raw OHLCV data is
 never passed to the LLM.
 
+## Running the dashboard
+
+```zsh
+./.venv/bin/python run_dashboard.py
+```
+
+Then open http://localhost:8501. The app must run with `voltex_code` as the
+working directory — `run_dashboard.py` handles that, so it can be launched
+from anywhere.
+
+## Full rebuild from the raw CSV
+
+Requires Python 3.12 (`pmdarima` has no 3.13 support) and the OpenMP runtime
+that XGBoost links against (`conda install -c conda-forge llvm-openmp`, or
+`brew install libomp`). Place Kaggle's `all_stocks_5yr.csv` in `data/`.
+
+**Run the stages in this order.** `train_classifier` rewrites `metrics.json`
+from scratch, so running it after the forecaster or anomaly detector silently
+discards their metric blocks and the six-event backtest then fails on a
+missing `forecaster` key.
+
+```zsh
+./.venv/bin/python -m src.data.features --input data/all_stocks_5yr.csv
+./.venv/bin/python -m src.data.ticker_features --input data/all_stocks_5yr.csv
+./.venv/bin/python -c "import pandas as pd; from src.models.classifier import train_classifier; train_classifier(pd.read_csv('data/processed/ticker_features.csv'), 'models')"
+./.venv/bin/python -c "import pandas as pd; from src.models.forecaster import train_forecaster; train_forecaster(pd.read_csv('data/processed/historical_features.csv'), 'models')"
+./.venv/bin/python -c "import pandas as pd; from src.models.anomaly import train_anomaly_detector; train_anomaly_detector(pd.read_csv('data/processed/historical_features.csv'), 'models')"
+./.venv/bin/python -c "from src.eval.backtest import run_validation; run_validation()"
+./.venv/bin/python scripts/refresh_live_cache.py
+```
+
+Train via `import` rather than `python -m`: module-run training pickles the
+estimator classes under `__main__`, and loading those artifacts elsewhere
+raises `AttributeError` unless the caller patches `__main__` first.
+
 ## Module 1: data and features
 
 The historical pipeline expects Kaggle's `all_stocks_5yr.csv` in `data/`

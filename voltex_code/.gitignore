@@ -4,7 +4,19 @@
 __pycache__/
 .pytest_cache/
 *.py[cod]
-data/processed/
-data/cache/
+# Use directory/* (not directory/) so the exceptions below can re-include
+# individual files: git will not descend into a fully excluded directory.
+data/processed/*
+data/cache/*
+data/chroma/
+# Raw Kaggle source (~28 MB); fetch separately, see README.
+data/*.csv
 artifacts/
 *.sqlite
+# Trained model artifacts (~40 MB); rebuilt by the pipeline in README.
+models/*.pkl
+
+# Small artifacts the replay-only hosted dashboard reads at runtime.
+# ticker_features.csv stays ignored: 113 MB, over GitHub's file limit.
+!data/processed/historical_features.csv
+!data/cache/covid_2020.csv

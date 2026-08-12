@@ -75,8 +75,8 @@
       "brier": 0.014391200988891163
     },
     "after": {
-      "ece": 0.016646788563653696,
-      "brier": 0.012909742178718299
+      "ece": 0.016646788434242943,
+      "brier": 0.012909742159811619
     }
   },
   "market_crisis_dates": [
@@ -84,7 +84,7 @@
       "date": "2015-08-24",
       "market_risk_tier": "Critical",
       "stress_breadth": 0.9451219512195121,
-      "mean_p_critical": 0.9466561283237879,
+      "mean_p_critical": 0.9466561282051184,
       "n_critical_tickers": 465,
       "n_tickers": 492,
       "market_breadth": 0.0467479674796747,
@@ -97,7 +97,7 @@
       "date": "2016-01-15",
       "market_risk_tier": "Critical",
       "stress_breadth": 0.9393939393939394,
-      "mean_p_critical": 0.8301577342911827,
+      "mean_p_critical": 0.8301577342203107,
       "n_critical_tickers": 413,
       "n_tickers": 495,
       "market_breadth": 0.7560483870967742,
@@ -110,7 +110,7 @@
       "date": "2016-06-24",
       "market_risk_tier": "Critical",
       "stress_breadth": 0.9879275653923542,
-      "mean_p_critical": 0.9852421920501977,
+      "mean_p_critical": 0.9852421919023457,
       "n_critical_tickers": 491,
       "n_tickers": 497,
       "market_breadth": 0.7344064386317908,
@@ -123,7 +123,7 @@
       "date": "2016-11-09",
       "market_risk_tier": "Critical",
       "stress_breadth": 0.9819277108433735,
-      "mean_p_critical": 0.9690167824007572,
+      "mean_p_critical": 0.9690167819831275,
       "n_critical_tickers": 486,
       "n_tickers": 498,
       "market_breadth": 0.7670682730923695,
@@ -150,72 +150,6 @@
       "status": "unavailable_in_2013_2018_source"
     }
   ],
-  "forecaster": {
-    "split_rows": {
-      "train": 961,
-      "validation": 251,
-      "test": 26
-    },
-    "ensemble_weights": {
-      "prophet": 0.47678306183250235,
-      "arima": 0.5232169381674977
-    },
-    "test_metrics": {
-      "prophet": {
-        "mae": 353055607.66654646,
-        "rmse": 539157505.0054556,
-        "mape": 0.1317169739895389
-      },
-      "arima": {
-        "mae": 253676152.7714124,
-        "rmse": 391949608.56878847,
-        "mape": 0.09149570988422645
-      },
-      "ensemble": {
-        "mae": 259970351.14997515,
-        "rmse": 434429264.4082181,
-        "mape": 0.09394728763236143
-      }
-    },
-    "residual_diagnostics": {
-      "adf_pvalue": 0.7419768586257539,
-      "stationary_pass": false,
-      "ljung_box_pvalue": 0.2944182504723165,
-      "no_autocorrelation_pass": true
-    },
-    "crisis_forecast_surprises": [
-      {
-        "date": "2015-08-24",
-        "forecast_surprise_zscore": 6.297910471630671,
-        "actual_volume": 4607945196.0,
-        "forecast": 2105061663.6156616
-      },
-      {
-        "date": "2016-01-15",
-        "forecast_surprise_zscore": 2.0356560217262865,
-        "actual_volume": 3787884056.0,
-        "forecast": 2978883998.389063
-      },
-      {
-        "date": "2016-06-24",
-        "forecast_surprise_zscore": 5.451304380251543,
-        "actual_volume": 4367393052.0,
-        "forecast": 2200963404.4516025
-      },
-      {
-        "date": "2016-11-09",
-        "forecast_surprise_zscore": 4.484851575281603,
-        "actual_volume": 3915089371.0,
-        "forecast": 2132742479.3564515
-      },
-      {
-        "date": "2018-02-05",
-        "forecast_surprise_zscore": 3.1585511340518146,
-        "actual_volume": 3598437288.0,
-        "forecast": 2343181968.759926
-      }
-    ]
-  },
   "anomaly": {
     "config": {
       "random_state": 42,
@@ -275,91 +209,86 @@
       "The strict 1st-percentile override catches none of the five crisis rows using leakage-safe pre-open features. Overnight shocks require calendar/forecast-surprise corroboration rather than a fabricated anomaly override."
     ]
   },
+  "forecaster": {
+    "split_rows": {
+      "train": 961,
+      "validation": 251,
+      "test": 26
+    },
+    "ensemble_weights": {
+      "prophet": 0.4767830618276633,
+      "arima": 0.5232169381723368
+    },
+    "test_metrics": {
+      "prophet": {
+        "mae": 353055607.66654646,
+        "rmse": 539157505.0054556,
+        "mape": 0.1317169739895389
+      },
+      "arima": {
+        "mae": 253676152.7844594,
+        "rmse": 391949608.5848451,
+        "mape": 0.09149570988894068
+      },
+      "ensemble": {
+        "mae": 259970351.15646818,
+        "rmse": 434429264.41324604,
+        "mape": 0.09394728763467425
+      }
+    },
+    "residual_diagnostics": {
+      "adf_pvalue": 0.7419768586037978,
+      "stationary_pass": false,
+      "ljung_box_pvalue": 0.29441825049295317,
+      "no_autocorrelation_pass": true
+    },
+    "crisis_forecast_surprises": [
+      {
+        "date": "2015-08-24",
+        "forecast_surprise_zscore": 6.2979104695607315,
+        "actual_volume": 4607945196.0,
+        "forecast": 2105061664.3994493
+      },
+      {
+        "date": "2016-01-15",
+        "forecast_surprise_zscore": 2.0356555397070113,
+        "actual_volume": 3787884056.0,
+        "forecast": 2978884189.938157
+      },
+      {
+        "date": "2016-06-24",
+        "forecast_surprise_zscore": 5.451314681107728,
+        "actual_volume": 4367393052.0,
+        "forecast": 2200959310.704137
+      },
+      {
+        "date": "2016-11-09",
+        "forecast_surprise_zscore": 4.480099948393013,
+        "actual_volume": 3915089371.0,
+        "forecast": 2134630846.707982
+      },
+      {
+        "date": "2018-02-05",
+        "forecast_surprise_zscore": 3.1585503772782544,
+        "actual_volume": 3598437288.0,
+        "forecast": 2343182269.4935455
+      }
+    ]
+  },
   "agent": {
-    "alerts_generated": 80,
-    "llm_path_count": 53,
-    "fallback_count": 27,
+    "alerts_generated": 9,
+    "llm_path_count": 8,
+    "fallback_count": 1,
     "latencies_ms": [
-      1.767,
-      0.044,
-      0.178,
-      0.746,
-      0.048,
-      0.165,
-      0.188,
-      1.265,
-      0.048,
-      973.679,
-      0.597,
-      0.045,
-      3.398,
-      0.118,
-      0.792,
-      0.052,
-      0.643,
-      0.073,
-      5559.816,
-      1717.221,
-      4220.736,
-      6706.774,
-      6331.619,
-      5183.123,
-      4457.686,
-      2048.319,
-      3475.784,
-      0.625,
-      0.074,
-      5039.718,
-      3327.58,
-      13096.329,
-      2758.383,
-      2437.456,
-      2670.732,
-      4864.097,
-      870.825,
-      2405.539,
-      739.879,
-      829.597,
-      774.099,
-      4189.514,
-      4271.494,
-      4325.101,
-      2873.784,
-      2805.529,
-      2638.141,
-      2126.398,
-      3234.693,
-      3326.41,
-      2993.607,
-      5113.026,
-      3869.391,
-      4980.315,
-      3541.518,
-      4392.409,
-      3502.922,
-      3299.871,
-      5187.646,
-      58137.888,
-      23563.696,
-      4217.002,
-      4893.594,
-      4347.918,
-      4959.433,
-      4454.146,
-      3601.39,
-      3004.172,
-      4273.249,
-      3999.016,
-      6854.159,
-      4894.059,
-      3272.803,
-      4814.142,
-      4074.544,
-      5149.099,
-      9139.994,
-      4753.938,
-      4751.668,
-      4611.503
+      4976.4,
+      2186.684,
+      2044.013,
+      2556.09,
+      2445.247,
+      2625.376,
+      3988.073,
+      0.438,
+      0.04
     ],
     "latest_guardrail_results": {
       "passed": true,
@@ -419,13 +348,13 @@
       },
       {
         "name": "brier",
-        "value": 0.012909742178718299,
+        "value": 0.012909742159811619,
         "target": "<= 0.10",
         "passed": true
       },
       {
         "name": "ece",
-        "value": 0.016646788563653696,
+        "value": 0.016646788434242943,
         "target": "<= 0.05",
         "passed": true
       },
@@ -443,7 +372,7 @@
       },
       {
         "name": "p95_agent_latency_ms",
-        "value": 4249.457739017089,
+        "value": 4388.644281309098,
         "target": "< 5000",
         "passed": true
       }
@@ -454,8 +383,8 @@
         "date": "2015-08-24",
         "market_risk_tier": "Critical",
         "stress_breadth": 0.9451219512195121,
-        "p_critical": 0.9466561283237879,
-        "forecast_surprise_zscore": 6.297910471630671,
+        "p_critical": 0.9466561282051184,
+        "forecast_surprise_zscore": 6.2979104695607315,
         "anomaly_score": 0.6400353312073314,
         "lead_time_minutes": 15,
         "lead_time_convention": "alert issued 09:15 ET; stress onset convention 09:30 ET open",
@@ -483,13 +412,13 @@
           },
           "path": "llm"
         },
-        "latency_ms": 4864.097291021608,
+        "latency_ms": 4976.400250103325,
         "alert": {
           "risk_tier": "Critical",
-          "p_critical": 0.9466561283237879,
+          "p_critical": 0.9466561282051184,
           "p_high": 1.1652116070793601e-05,
-          "recommended_action": "Activate incident readiness: monitor order-entry latency, capacity, vendor dependencies, and customer-access channels.",
-          "plain_english_brief": "The system is signaling a Critical risk tier with a high probability of critical impact. Key drivers include significant market breadth, indicating widespread market movement, alongside elevated volume and volatility. An anomaly score of 0.64 and a high forecast surprise z-score further support this assessment. The VIX level is also elevated, suggesting increased market fear. These factors collectively point to a heightened risk of market dislocation.",
+          "recommended_action": "Activate incident readiness: monitor order-entry latency, capacity, vendor dependencies, and customer-access channels. Prepare for potential market dislocation due to extreme market breadth and elevated volatility. Review system performance and ensure all critical systems are operating within normal parameters.",
+          "plain_english_brief": "The market is exhibiting critical risk due to extreme market breadth, indicating widespread selling pressure. This is coupled with significantly elevated volatility and an anomalous forecast surprise, suggesting a high likelihood of market dislocation. The system has detected an elevated anomaly score, reinforcing the severity of the current conditions. Precedents show similar conditions led to volatility shocks and broad selling.",
           "top_drivers": [
             "market_breadth",
             "volume_zscore_20d"
@@ -499,7 +428,7 @@
             "Japan market selloff (2024-08-05)",
             "Treasury-yield shock (2023-10-20)"
           ],
-          "confidence_note": "The model's confidence in this Critical risk assessment is high, supported by multiple converging indicators including a very high p_critical, significant market breadth, elevated volume and volatility, and a notable anomaly score. The cited precedents show similar market conditions and operational outcomes, reinforcing the recommended action. No event flags (FOMC, CPI, NFP) are active, suggesting the risk is not tied to scheduled economic announcements."
+          "confidence_note": "The confidence in this assessment is high, driven by the critical risk tier, high probability of critical impact, and strong supporting evidence from market breadth, elevated volatility, and an elevated anomaly score. The cited precedents further strengthen the assessment by showing similar market conditions have historically led to significant market events requiring operational readiness."
         },
         "source_note": "historical constituent aggregation"
       },
@@ -508,31 +437,53 @@
         "date": "2016-01-15",
         "market_risk_tier": "Critical",
         "stress_breadth": 0.9393939393939394,
-        "p_critical": 0.8301577342911827,
-        "forecast_surprise_zscore": 2.0356560217262865,
+        "p_critical": 0.8301577342203107,
+        "forecast_surprise_zscore": 2.0356555397070113,
         "anomaly_score": 0.7956434214882213,
         "lead_time_minutes": 15,
         "lead_time_convention": "alert issued 09:15 ET; stress onset convention 09:30 ET open",
-        "agent_path": "fallback",
+        "agent_path": "llm",
         "guardrails": {
-          "passed": false,
+          "passed": true,
           "failures": [],
-          "path": "fallback"
+          "checks": {
+            "G1_tier_immutability": {
+              "passed": true,
+              "reason": "tier and probabilities immutable"
+            },
+            "G2_driver_containment": {
+              "passed": true,
+              "reason": "drivers contained"
+            },
+            "G3_precedent_containment": {
+              "passed": true,
+              "reason": "precedents contained"
+            },
+            "G4_reasoning_filter": {
+              "passed": true,
+              "reason": "reasoning filter passed"
+            }
+          },
+          "path": "llm"
         },
-        "latency_ms": 870.8247909962665,
+        "latency_ms": 2186.683707870543,
         "alert": {
           "risk_tier": "Critical",
-          "p_critical": 0.8301577342911827,
-          "p_high": 0.11217723462577486,
-          "recommended_action": "Activate pre-market incident readiness: assign an SRE owner, verify failover and capacity, and monitor order-entry and login paths continuously.",
-          "plain_english_brief": "Critical market-platform risk for 2016-01-15. Primary model drivers are cpi_flag, return_zscore_20d, volume_zscore_20d. Forecast surprise is 2.0 standard deviations. The anomaly signal is elevated and is treated as supporting evidence.",
+          "p_critical": 0.8301577342203107,
+          "p_high": 0.11217723474585274,
+          "recommended_action": "Activate incident readiness: monitor order-entry latency, capacity, vendor dependencies, and customer-access channels.",
+          "plain_english_brief": "The system is signaling a Critical risk tier with a high probability of critical impact. Key drivers include a CPI flag, elevated return z-score, and elevated volume z-score. Anomaly detection is elevated, and the VIX level is high, indicating significant market stress.",
           "top_drivers": [
             "cpi_flag",
             "return_zscore_20d",
             "volume_zscore_20d"
           ],
-          "cited_precedents": [],
-          "confidence_note": "Deterministic template used: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5."
+          "cited_precedents": [
+            "Volmageddon VIX shock (2018-02-05)",
+            "COVID vaccine rotation (2020-11-09)",
+            "US election 2016 (2016-11-09)"
+          ],
+          "confidence_note": "The confidence in this assessment is high due to the confluence of multiple strong indicators, including a high anomaly score, elevated VIX, and significant stress breadth, all aligning with the Critical risk tier. The CPI flag is a primary driver, further reinforcing the assessment."
         },
         "source_note": "historical constituent aggregation"
       },
@@ -541,8 +492,8 @@
         "date": "2016-06-24",
         "market_risk_tier": "Critical",
         "stress_breadth": 0.9879275653923542,
-        "p_critical": 0.9852421920501977,
-        "forecast_surprise_zscore": 5.451304380251543,
+        "p_critical": 0.9852421919023457,
+        "forecast_surprise_zscore": 5.451314681107728,
         "anomaly_score": 0.14026815084247887,
         "lead_time_minutes": 15,
         "lead_time_convention": "alert issued 09:15 ET; stress onset convention 09:30 ET open",
@@ -570,13 +521,13 @@
           },
           "path": "llm"
         },
-        "latency_ms": 2405.539083003532,
+        "latency_ms": 2044.0131248906255,
         "alert": {
           "risk_tier": "Critical",
-          "p_critical": 0.9852421920501977,
-          "p_high": 6.2108575951473e-05,
+          "p_critical": 0.9852421919023457,
+          "p_high": 6.210857474050175e-05,
           "recommended_action": "Activate incident readiness: monitor order-entry latency, capacity, vendor dependencies, and customer-access channels.",
-          "plain_english_brief": "The system indicates a critical risk level with a high probability of a critical event. Key drivers include significant market breadth, a negative 20-day return z-score, and elevated intraday volatility. The forecast surprise z-score is notably high, suggesting a significant deviation from expected market behavior.",
+          "plain_english_brief": "The system is signaling a critical risk due to extreme market breadth, indicating widespread market movement. This is further supported by a significant forecast surprise and elevated VIX levels.",
           "top_drivers": [
             "market_breadth",
             "return_zscore_20d",
@@ -587,7 +538,7 @@
             "COVID vaccine rotation (2020-11-09)",
             "Japan market selloff (2024-08-05)"
           ],
-          "confidence_note": "The model shows high confidence in this critical risk assessment, supported by a very high probability of a critical event and a significant forecast surprise z-score. The anomaly score is low, suggesting the current conditions, while extreme, are not entirely unprecedented in their pattern. The VIX level is elevated, further supporting the risk assessment."
+          "confidence_note": "The high probability of critical risk is driven by extreme market breadth and a substantial forecast surprise. While the anomaly score is not elevated, the confluence of other factors strongly indicates a critical situation. The VIX level is also significantly elevated."
         },
         "source_note": "historical constituent aggregation"
       },
@@ -596,31 +547,52 @@
         "date": "2016-11-09",
         "market_risk_tier": "Critical",
         "stress_breadth": 0.9819277108433735,
-        "p_critical": 0.9690167824007572,
-        "forecast_surprise_zscore": 4.484851575281603,
+        "p_critical": 0.9690167819831275,
+        "forecast_surprise_zscore": 4.480099948393013,
         "anomaly_score": 0.2610142116527159,
         "lead_time_minutes": 15,
         "lead_time_convention": "alert issued 09:15 ET; stress onset convention 09:30 ET open",
-        "agent_path": "fallback",
+        "agent_path": "llm",
         "guardrails": {
-          "passed": false,
+          "passed": true,
           "failures": [],
-          "path": "fallback"
+          "checks": {
+            "G1_tier_immutability": {
+              "passed": true,
+              "reason": "tier and probabilities immutable"
+            },
+            "G2_driver_containment": {
+              "passed": true,
+              "reason": "drivers contained"
+            },
+            "G3_precedent_containment": {
+              "passed": true,
+              "reason": "precedents contained"
+            },
+            "G4_reasoning_filter": {
+              "passed": true,
+              "reason": "reasoning filter passed"
+            }
+          },
+          "path": "llm"
         },
-        "latency_ms": 739.8787920246832,
+        "latency_ms": 2556.0898748226464,
         "alert": {
           "risk_tier": "Critical",
-          "p_critical": 0.9690167824007572,
+          "p_critical": 0.9690167819831275,
           "p_high": 0.0055760275360257515,
-          "recommended_action": "Activate pre-market incident readiness: assign an SRE owner, verify failover and capacity, and monitor order-entry and login paths continuously.",
-          "plain_english_brief": "Critical market-platform risk for 2016-11-09. Primary model drivers are market_breadth, vix_level, return_zscore_20d. Forecast surprise is 4.5 standard deviations.",
+          "recommended_action": "Activate incident readiness: monitor order-entry latency, capacity, vendor dependencies, and customer-access channels.",
+          "plain_english_brief": "The system is signaling a critical risk level, primarily driven by extreme market breadth and elevated VIX levels. This combination suggests significant market stress and potential for rapid, broad-based market movements. The forecast surprise z-score is also notably high, indicating unexpected market conditions. While the anomaly score is not elevated, the confluence of other factors points to a high-risk environment. Precedents suggest that such conditions warrant heightened operational vigilance.",
           "top_drivers": [
             "market_breadth",
-            "vix_level",
-            "return_zscore_20d"
+            "vix_level"
           ],
-          "cited_precedents": [],
-          "confidence_note": "Deterministic template used: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5."
+          "cited_precedents": [
+            "US election 2016 (2016-11-09)",
+            "COVID vaccine rotation (2020-11-09)",
+            "Volmageddon VIX shock (2018-02-05)"
+          ],
+          "confidence_note": "The model shows high confidence in the critical risk tier, with a p_critical of 0.969. This assessment is strongly supported by the top drivers, particularly the extreme market breadth and elevated VIX. The forecast surprise z-score further reinforces the unexpected market conditions. The cited precedents align with the current market signatures, suggesting similar operational outcomes may be necessary."
         },
         "source_note": "historical constituent aggregation"
       },
@@ -630,30 +602,52 @@
         "market_risk_tier": "High",
         "stress_breadth": 0.04554455445544554,
         "p_critical": 3.869217432959906e-06,
-        "forecast_surprise_zscore": 3.1585511340518146,
+        "forecast_surprise_zscore": 3.1585503772782544,
         "anomaly_score": 0.5124014003730698,
         "lead_time_minutes": 15,
         "lead_time_convention": "alert issued 09:15 ET; stress onset convention 09:30 ET open",
-        "agent_path": "fallback",
+        "agent_path": "llm",
         "guardrails": {
-          "passed": false,
+          "passed": true,
           "failures": [],
-          "path": "fallback"
+          "checks": {
+            "G1_tier_immutability": {
+              "passed": true,
+              "reason": "tier and probabilities immutable"
+            },
+            "G2_driver_containment": {
+              "passed": true,
+              "reason": "drivers contained"
+            },
+            "G3_precedent_containment": {
+              "passed": true,
+              "reason": "precedents contained"
+            },
+            "G4_reasoning_filter": {
+              "passed": true,
+              "reason": "reasoning filter passed"
+            }
+          },
+          "path": "llm"
         },
-        "latency_ms": 829.5967089943588,
+        "latency_ms": 2445.2472082339227,
         "alert": {
           "risk_tier": "High",
           "p_critical": 3.869217432959906e-06,
-          "p_high": 0.04448243993117834,
-          "recommended_action": "Place the trading-platform SRE on heightened watch; verify capacity, order-entry latency, and vendor health.",
-          "plain_english_brief": "High market-platform risk for 2018-02-05. Primary model drivers are volume_zscore_20d, return_zscore_20d, intraday_vol_pct. Forecast surprise is 3.2 standard deviations. The anomaly signal is elevated and is treated as supporting evidence.",
+          "p_high": 0.04448244004414963,
+          "recommended_action": "Activate incident readiness: monitor order-entry latency, capacity, vendor dependencies, and customer-access channels.",
+          "plain_english_brief": "The system is signaling a High risk tier, with a notable probability of elevated volatility. Key drivers include significant deviations in 20-day volume and return Z-scores, alongside increased intraday volatility. Anomaly detection is elevated, and the VIX level is high, suggesting market stress. This situation is reminiscent of past volatility shocks.",
           "top_drivers": [
             "volume_zscore_20d",
             "return_zscore_20d",
             "intraday_vol_pct"
           ],
-          "cited_precedents": [],
-          "confidence_note": "Deterministic template used: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5."
+          "cited_precedents": [
+            "Volmageddon VIX shock (2018-02-05)",
+            "January 2016 selloff (2016-01-15)",
+            "Japan market selloff (2024-08-05)"
+          ],
+          "confidence_note": "The risk assessment is based on a combination of elevated anomaly scores, high VIX levels, and significant deviations in key market metrics. The identified top drivers and cited precedents provide strong contextual support for the current High risk tier. The forecast surprise z-score also indicates a significant unexpected event."
         },
         "source_note": "historical constituent aggregation"
       },
@@ -667,26 +661,48 @@
         "anomaly_score": 0.9946520550796927,
         "lead_time_minutes": 15,
         "lead_time_convention": "alert issued 09:15 ET; stress onset convention 09:30 ET open",
-        "agent_path": "fallback",
+        "agent_path": "llm",
         "guardrails": {
-          "passed": false,
+          "passed": true,
           "failures": [],
-          "path": "fallback"
+          "checks": {
+            "G1_tier_immutability": {
+              "passed": true,
+              "reason": "tier and probabilities immutable"
+            },
+            "G2_driver_containment": {
+              "passed": true,
+              "reason": "drivers contained"
+            },
+            "G3_precedent_containment": {
+              "passed": true,
+              "reason": "precedents contained"
+            },
+            "G4_reasoning_filter": {
+              "passed": true,
+              "reason": "reasoning filter passed"
+            }
+          },
+          "path": "llm"
         },
-        "latency_ms": 774.0990839956794,
+        "latency_ms": 2625.376374926418,
         "alert": {
           "risk_tier": "Normal",
           "p_critical": 0.0,
           "p_high": 0.0,
-          "recommended_action": "Continue standard monitoring; no action beyond routine readiness.",
-          "plain_english_brief": "Normal market-platform risk for 2020-03-09. Primary model drivers are volume_zscore_20d, cpi_flag, intraday_vol_pct. Forecast surprise is 0.0 standard deviations. The anomaly signal is elevated and is treated as supporting evidence.",
+          "recommended_action": "The system indicates a Normal risk tier. No immediate action is required based on the current risk assessment. Continue to monitor market conditions and system performance.",
+          "plain_english_brief": "The market is currently assessed as Normal risk. While an anomaly was detected, the overall risk probabilities for critical and high events remain at 0.0. Key factors influencing this assessment include the 20-day volume Z-score, CPI flag, and intraday volatility percentage. The anomaly score is high, suggesting unusual activity, but this does not translate to elevated risk tiers at this time. The VIX level is elevated, and there is no stress breadth.",
           "top_drivers": [
             "volume_zscore_20d",
             "cpi_flag",
             "intraday_vol_pct"
           ],
-          "cited_precedents": [],
-          "confidence_note": "Deterministic template used: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5."
+          "cited_precedents": [
+            "COVID market shock (2020-03-09)",
+            "Volmageddon VIX shock (2018-02-05)",
+            "Treasury-yield shock (2023-10-20)"
+          ],
+          "confidence_note": "The risk assessment is based on the provided SIGNAL data. While an anomaly is present, the model's output for p_critical and p_high is 0.0, leading to a Normal risk tier. The confidence in this assessment is moderate due to the high anomaly score not aligning with an elevated risk tier, which may warrant further investigation into the nature of the anomaly if it persists."
         },
         "source_note": "SPY-only aggregation; forecast surprise unavailable across the 2018\u20132020 data gap"
       }
@@ -706,10 +722,10 @@
         "brier": 0.014391200988891163
       },
       "after": {
-        "ece": 0.016646788563653696,
-        "brier": 0.012909742178718299
+        "ece": 0.016646788434242943,
+        "brier": 0.012909742159811619
       }
     },
-    "p95_latency_ms": 4249.457739017089
+    "p95_latency_ms": 4388.644281309098
   }
 }

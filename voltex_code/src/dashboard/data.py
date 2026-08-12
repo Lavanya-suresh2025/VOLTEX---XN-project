@@ -27,12 +27,24 @@ def available_dates() -> list[str]:
     return sorted(set(historical["date"].astype(str)).union(backtest), reverse=True)
 
 
+def replay_display_cache() -> dict:
+    """Precomputed replay figures, if scripts/build_replay_display_cache.py ran.
+
+    Lets a replay-only deployment render the forecast chart and SHAP bars
+    without Prophet, XGBoost, or the 113 MB ticker feature table.
+    """
+    path = ROOT / "models/eval/replay_display_cache.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
 def replay_day(date: str) -> dict:
     """Return saved end-to-end output for a validated event date."""
     validation = load_validation()
     for row in validation["backtest"]:
         if row["date"] == date:
-            return row
+            cached = replay_display_cache().get(date, {})
+            # ``render_replay`` already prefers a row-supplied forecast_chart.
+            return {**row, **{key: value for key, value in cached.items() if value}}
     raise KeyError(f"No saved full-pipeline replay for {date}")
 
 
